@@ -1,7 +1,15 @@
 # DebianZFS config
 
 This repository contains the user dotfiles and per-user setup scripts. The
-installer places it at `~/.local/debianzfs-config`.
+[DebianZFS image builder and installer](https://github.com/DebianZFS/debianzfs)
+places it at `~/.local/debianzfs-config`.
+
+The canonical repository is [`DebianZFS/config`](https://github.com/DebianZFS/config).
+To update an existing installation's remote without moving its files:
+
+```sh
+git -C ~/.local/debianzfs-config remote set-url origin https://github.com/DebianZFS/config.git
+```
 
 Run `./deploy.sh` as your desktop user. It runs each focused component under
 `scripts/`. To refresh after `git pull`, run `./deploy.sh` again. Unchanged
