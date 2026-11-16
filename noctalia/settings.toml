@@ -170,10 +170,10 @@ source = "builtin"
 directory = "/opt/media/wall"
 
     [wallpaper.default]
-    path = "/opt/media/wall/debianzfs_1.png"
+    path = "/opt/media/wall/nortica.png"
 
     [wallpaper.last]
-    path = "/opt/media/wall/debianzfs_1.png"
+    path = "/opt/media/wall/nortica.png"
 
 [weather]
 address = "Linz, Austria"

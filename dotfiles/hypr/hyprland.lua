@@ -256,7 +256,7 @@ hl.window_rule({
 -- Deployment links this to one of hypr/profiles/*.lua; no generated Lua settings.
 -- Without a selected profile, the desktop defaults above apply.
 local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
-local profile = configHome .. "/debian-deploy/graphics.lua"
+local profile = configHome .. "/nortica/graphics.lua"
 local profileFile = io.open(profile, "r")
 if profileFile then
     profileFile:close()

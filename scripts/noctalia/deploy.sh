@@ -6,7 +6,7 @@ set +x
 REPO_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 CONFIG_DIR=${XDG_CONFIG_HOME:-$HOME/.config}
 STATE_DIR=${XDG_STATE_HOME:-$HOME/.local/state}
-BACKUP_DIR="$STATE_DIR/debianzfs-config/backups/$(date +%Y%m%d-%H%M%S)-$$"
+BACKUP_DIR="$STATE_DIR/nortica-config/backups/$(date +%Y%m%d-%H%M%S)-$$"
 
 install -d -m 755 "$STATE_DIR/noctalia"
 if [[ ! -e $STATE_DIR/noctalia/settings.toml ]]; then

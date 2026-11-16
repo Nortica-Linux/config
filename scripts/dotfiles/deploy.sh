@@ -6,7 +6,7 @@ set +x
 REPO_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 CONFIG_DIR=${XDG_CONFIG_HOME:-$HOME/.config}
 DATA_DIR=${XDG_DATA_HOME:-$HOME/.local/share}
-BACKUP_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/debianzfs-config/backups/$(date +%Y%m%d-%H%M%S)-$$
+BACKUP_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/nortica-config/backups/$(date +%Y%m%d-%H%M%S)-$$
 
 link_config() {
     local source_path=$1 destination=$2
@@ -25,7 +25,7 @@ done
 link_config "$REPO_DIR/dotfiles/zsh/zshrc" "$HOME/.zshrc"
 link_config "$REPO_DIR/dotfiles/zsh/zprofile" "$HOME/.zprofile"
 
-if [[ ${DEBIANZFS_SKIP_OPTIONAL_ASSETS:-false} != true ]]; then
+if [[ ${NORTICA_SKIP_OPTIONAL_ASSETS:-false} != true ]]; then
     plugin_dir="$DATA_DIR/zsh/plugins"
     work_dir=$(mktemp -d)
     trap 'rm -rf -- "$work_dir"' EXIT

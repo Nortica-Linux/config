@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Nortica Ticket
+Comment=Create a Nortica support ticket
+Exec=firefox-esr --new-window https://github.com/Nortica-Linux/nortica/issues/new
+Icon=nortica-ticket
+Terminal=false
+Categories=System;

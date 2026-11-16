@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Nortica Help
+Comment=Open Nortica documentation
+Exec=firefox-esr --new-window https://github.com/Nortica-Linux/nortica/blob/main/step-by-step.md
+Icon=nortica-help
+Terminal=false
+Categories=Documentation;

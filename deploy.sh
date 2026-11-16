@@ -9,8 +9,8 @@ for component in dotfiles noctalia help-shortcuts; do
     bash "$REPO_DIR/scripts/$component/deploy.sh"
 done
 
-if [[ ${DEBIANZFS_SKIP_OPTIONAL_ASSETS:-false} != true ]]; then
+if [[ ${NORTICA_SKIP_OPTIONAL_ASSETS:-false} != true ]]; then
     bash "$REPO_DIR/scripts/fonts/deploy.sh"
 fi
 
-printf 'DebianZFS configuration deployed from %s.\n' "$REPO_DIR"
+printf 'Nortica configuration deployed from %s.\n' "$REPO_DIR"
