@@ -6,7 +6,6 @@ hl.monitor({ output = "", mode = "preferred", position = "auto-right", scale = 1
 -- AUTOSTART
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE DBUS_SESSION_BUS_ADDRESS")
-    hl.exec_cmd("Thunar --daemon")
     hl.exec_cmd("noctalia --daemon")
 end)
 
@@ -133,7 +132,7 @@ local mainMod = "SUPER"
 -- Programs / session
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("alacritty"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("Thunar"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("sms"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
