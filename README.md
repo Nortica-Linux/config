@@ -25,5 +25,9 @@ Replaced files are backed up under `~/.local/state/nortica-config/backups/`.
 Set `NORTICA_SKIP_OPTIONAL_ASSETS=true` to skip font and Zsh-plugin downloads.
 System packages and services are managed by the main repository, not here.
 
+The wallpaper is the supplied Nortica wallpaper; help/ticket icons use the dark
+app icon from the main repository's `branding/` kit. See
+[wallpaper details](wallpapers/README.md).
+
 The selected graphics profile is linked at `~/.config/nortica/graphics.lua`.
 Edit `~/.config/hypr/hyprland.lua` for desktop settings.
