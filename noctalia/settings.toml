@@ -158,6 +158,24 @@ widget_order = [
 [nightlight]
 enabled = true
 
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "nortica"
+kind = "git"
+location = "https://github.com/Nortica-Linux/noctalia-plugins"
+enabled = true
+
 [shell]
 screen_time_enabled = true
 telemetry_enabled = false
