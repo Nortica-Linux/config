@@ -6,6 +6,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto-right", scale = 1
 -- AUTOSTART
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE DBUS_SESSION_BUS_ADDRESS")
+    hl.exec_cmd("Thunar --daemon")
     hl.exec_cmd("noctalia --daemon")
 end)
 
@@ -17,6 +18,14 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk")
 hl.env("GTK_THEME", "Adwaita:dark")
+
+local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
+local layout = "de"
+local keyboard = io.open(configHome .. "/nortica/keyboard", "r")
+if keyboard then
+    layout = keyboard:read("*l") or layout
+    keyboard:close()
+end
 
 -- LOOK AND FEEL
 
@@ -68,10 +77,10 @@ hl.config({
     },
 
     input = {
-        kb_layout = "de,de",
-        kb_variant = ",bone",
+        kb_layout = layout,
+        kb_variant = "",
         kb_model = "",
-        kb_options = "grp:ctrl_space_toggle",
+        kb_options = layout:find(",") and "grp:ctrl_space_toggle" or "",
         kb_rules = "",
         repeat_rate = 100,
         repeat_delay = 300,
@@ -132,10 +141,23 @@ local mainMod = "SUPER"
 -- Programs / session
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("alacritty"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("sms"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("Thunar"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
+
+-- Hardware keys
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -c backlight set +5%"), { repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -c backlight -n set 5%-"), { repeating = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"))
 
 -- Screenshot
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("slurp | grim -g - - | wl-copy -t image/png"))
@@ -254,7 +276,6 @@ hl.window_rule({
 -- HARDWARE PROFILE
 -- Deployment links this to one of hypr/profiles/*.lua; no generated Lua settings.
 -- Without a selected profile, the desktop defaults above apply.
-local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
 local profile = configHome .. "/nortica/graphics.lua"
 local profileFile = io.open(profile, "r")
 if profileFile then

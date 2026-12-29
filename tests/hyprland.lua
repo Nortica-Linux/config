@@ -118,5 +118,5 @@ for _, direction in ipairs({ "left", "right", "up", "down" }) do
     bindings["SUPER + SHIFT + " .. direction]()
     assert(dispatched[2].kind == "swap" and dispatched[2].spec.direction == direction)
 end
-assert(settings.input.kb_layout == "de,de" and settings.input.kb_variant == ",bone")
+assert(settings.input.kb_layout == "de" and settings.input.kb_variant == "")
 print("PASS: monitor setup, per-monitor bindings, hotplug, reconnect, reload, and directional shortcuts")

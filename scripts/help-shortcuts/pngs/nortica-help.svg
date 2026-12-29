@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+ <title>Nortica Help</title>
+ <rect x="2" y="2" width="124" height="124" rx="28" fill="#282828"/>
+ <g fill="none" stroke="#fbf1c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M64 102Q46 89 17 94V30Q47 27 64 41Q81 27 111 30V94Q82 89 64 102V41"/>
+ <path stroke="#b8bb26" stroke-width="5" d="M40 43l-9 12h18L29 69h22L40 55m0 14v8M78 53l18-4M78 68l18-4"/>
+ </g>
+</svg>
