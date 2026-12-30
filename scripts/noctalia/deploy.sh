@@ -7,6 +7,8 @@ REPO_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
 CONFIG_DIR=${XDG_CONFIG_HOME:-$HOME/.config}
 STATE_DIR=${XDG_STATE_HOME:-$HOME/.local/state}
 BACKUP_DIR="$STATE_DIR/nortica-config/backups/$(date +%Y%m%d-%H%M%S)-$$"
+WORK_DIR=$(mktemp -d)
+trap 'rm -rf -- "$WORK_DIR"' EXIT
 
 install -d -m 755 "$STATE_DIR/noctalia"
 if [[ ! -e $STATE_DIR/noctalia/settings.toml ]]; then
@@ -17,10 +19,27 @@ if [[ ! -e $CONFIG_DIR/noctalia/config.toml ]]; then
     printf '%s\n' '[shell]' 'polkit_agent = true' > "$CONFIG_DIR/noctalia/config.toml"
 fi
 
+if [[ ${NORTICA_SKIP_OPTIONAL_ASSETS:-false} != true ]]; then
+    plugin_repo="$STATE_DIR/noctalia/plugins/sources/nortica/repo"
+    plugin_root="$STATE_DIR/noctalia/plugins/materialized/nortica"
+    if [[ ! -d $plugin_repo/.git ]]; then
+        git clone --no-checkout https://github.com/Nortica-Linux/noctalia-plugins "$WORK_DIR/repo"
+        install -d -m 755 "$(dirname -- "$plugin_repo")"
+        mv -- "$WORK_DIR/repo" "$plugin_repo"
+    fi
+    install -d -m 755 "$plugin_root"
+    for plugin in zfs-info service-failures updates; do
+        if [[ ! -d $plugin_root/$plugin ]]; then
+            mkdir -p -- "$WORK_DIR/$plugin"
+            git -C "$plugin_repo" archive "HEAD:$plugin" | tar -x -C "$WORK_DIR/$plugin"
+            mv -- "$WORK_DIR/$plugin" "$plugin_root/$plugin"
+        fi
+    done
+fi
+
 portal_dir="$CONFIG_DIR/xdg-desktop-portal"
 portal_config="$portal_dir/hyprland-portals.conf"
-portal_tmp=$(mktemp)
-trap 'rm -f -- "$portal_tmp"' EXIT
+portal_tmp="$WORK_DIR/hyprland-portals.conf"
 cat > "$portal_tmp" <<'EOF'
 [preferred]
 default=hyprland;gtk
