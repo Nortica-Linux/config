@@ -20,8 +20,8 @@ if [[ ! -e $CONFIG_DIR/noctalia/config.toml ]]; then
 fi
 
 if [[ ${NORTICA_SKIP_OPTIONAL_ASSETS:-false} != true ]]; then
-    plugin_repo="$STATE_DIR/noctalia/plugins/sources/nortica/repo"
-    plugin_root="$STATE_DIR/noctalia/plugins/materialized/nortica"
+    plugin_repo="$STATE_DIR/noctalia/plugins/sources/Nortica/repo"
+    plugin_root="$STATE_DIR/noctalia/plugins/materialized/Nortica"
     if [[ ! -d $plugin_repo/.git ]]; then
         git clone --no-checkout https://github.com/Nortica-Linux/noctalia-plugins "$WORK_DIR/repo"
         install -d -m 755 "$(dirname -- "$plugin_repo")"

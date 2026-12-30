@@ -174,7 +174,7 @@ location = "https://github.com/noctalia-dev/community-plugins"
 enabled = true
 
 [[plugins.source]]
-name = "nortica"
+name = "Nortica"
 kind = "git"
 location = "https://github.com/Nortica-Linux/noctalia-plugins"
 enabled = true
